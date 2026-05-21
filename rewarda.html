@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Reward</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+
+:root {
+    --bg:        #0a0a0a;
+    --surface:   #111;
+    --yellow:    #f5f35e;
+    --purple:    rgb(203, 157, 219);
+    --blue:      rgb(0, 213, 255);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@keyframes fall {
+    0%   { transform: translateY(0);     opacity: 0; }
+    25%  { opacity: 1; }
+    75%  { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.dot {
+    position: fixed;
+    border-radius: 50%;
+    animation: fall linear infinite;
+    top: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.d1 { width: 6px;  height: 6px;  left: 10%; animation-delay: 0s;   animation-duration: 4s; background-color: var(--purple); }
+.d2 { width: 4px;  height: 4px;  left: 25%; animation-delay: 1.5s; animation-duration: 6s; background-color: var(--yellow); }
+.d3 { width: 8px;  height: 8px;  left: 50%; animation-delay: 0.7s; animation-duration: 3s; background-color: var(--blue);   }
+.d4 { width: 8px;  height: 8px;  left: 70%; animation-delay: 2s;   animation-duration: 5s; background-color: var(--yellow); }
+.d5 { width: 12px; height: 12px; left: 90%; animation-delay: 0.3s; animation-duration: 7s; background-color: var(--blue);   }
+.d6 { width: 6px;  height: 6px;  left: 80%; animation-delay: 1s;   animation-duration: 3s; background-color: var(--purple); }
+
+body {
+    background-color: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Josefin Sans', sans-serif;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    z-index: 1;
+    position: relative;
+}
+
+.trophy {
+    font-size: 3.5rem;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--purple);
+    letter-spacing: 4px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.title {
+    font-family: 'Poiret One', cursive;
+    color: var(--yellow);
+    font-size: 2.8rem;
+    letter-spacing: 6px;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.divider {
+    width: 60px;
+    height: 2px;
+    background: var(--purple);
+    margin: 16px auto;
+}
+
+.description {
+    color: var(--blue);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 32px;
+    max-width: 320px;
+    line-height: 1.8;
+}
+
+.description span {
+    color: var(--yellow);
+    font-weight: 700;
+}
+
+.reward-box {
+    background: var(--surface);
+    border: 1px solid var(--purple);
+    border-radius: 14px;
+    padding: 24px 32px;
+    text-align: center;
+    width: 100%;
+    max-width: 360px;
+    margin-bottom: 28px;
+}
+
+.reward-box .label {
+    color: var(--purple);
+    letter-spacing: 3px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.reward-box .reward-name {
+    color: var(--yellow);
+    font-family: 'Poiret One', cursive;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+}
+
+.progress-wrap {
+    width: 100%;
+    max-width: 360px;
+    margin-bottom: 32px;
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.progress-labels span {
+    color: var(--purple);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.progress-labels span:last-child {
+    color: var(--yellow);
+}
+
+.progress-bar {
+    background: #1a1a1a;
+    border-radius: 99px;
+    height: 8px;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+.progress-fill {
+    background: var(--yellow);
+    width: 50%;
+    height: 100%;
+    border-radius: 99px;
+}
+
+.progress-pct {
+    color: #555;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-top: 8px;
+}
+
+.btn {
+    font-family: 'Josefin Sans', sans-serif;
+    color: #0a0a0a;
+    background: var(--yellow);
+    border: none;
+    padding: 14px 36px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="dot d1"></div>
+    <div class="dot d2"></div>
+    <div class="dot d3"></div>
+    <div class="dot d4"></div>
+    <div class="dot d5"></div>
+    <div class="dot d6"></div>
+
+    <div class="page">
+        <div class="trophy">🏆</div>
+        <p class="subtitle">halfway unlocked</p>
+        <h1 class="title">MINI REWARD</h1>
+        <div class="divider"></div>
+
+        <p class="description">
+            You saved <span>$1,000</span> — you earned this.<br>
+            Go treat yourself.
+        </p>
+
+        <div class="reward-box">
+            <p class="label">your reward</p>
+            <p class="reward-name">Write it here ✨</p>
+        </div>
+
+        <div class="progress-wrap">
+            <div class="progress-labels">
+                <span>PROGRESS</span>
+                <span>$1,000 / $2,000</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p class="progress-pct">50% COMPLETE</p>
+        </div>
+
+        <a href="squares.html" class="btn">Keep Going →</a>
+    </div>
+
+</body>
+</html>

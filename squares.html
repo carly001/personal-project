@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$2000 Challenge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+
+:root {
+    --bg:        #0a0a0a;
+    --surface:   #111;
+    --accent:     #1a9fd4;
+    --text:       #ffffff;
+    --text-muted: #75dfff;
+    --highlight:  #f5f35e;
+    --dusk:       #3494c1;
+    --lightning:  rgb(203, 157, 219);
+    --light: rgb(0, 213, 255);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@keyframes fall {
+    0%   { transform: translateY(0);  opacity: 0; }
+    25%  { opacity: 1; }
+    75%  { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.dot {
+    position: fixed;
+    border-radius: 50%;
+    animation: fall linear infinite;
+    top: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.d1 { width: 6px;  height: 6px;  left: 10%; animation-delay: 0s;   animation-duration: 4s; background-color: var(--lightning); }
+.d2 { width: 4px;  height: 4px;  left: 25%; animation-delay: 1.5s; animation-duration: 6s; background-color: var(--highlight); }
+.d3 { width: 8px;  height: 8px;  left: 50%; animation-delay: 0.7s; animation-duration: 3s; background-color: rgb(0, 213, 255); }
+.d4 { width: 8px;  height: 8px;  left: 70%; animation-delay: 2s;   animation-duration: 5s; background-color: var(--highlight); }
+.d5 { width: 12px; height: 12px; left: 90%; animation-delay: 0.3s; animation-duration: 7s; background-color: rgb(0, 213, 255); }
+.d6 { width: 6px;  height: 6px;  left: 80%; animation-delay: 1s;   animation-duration: 3s; background-color: var(--lightning); }
+
+body {
+    background-color: var(--bg);
+}
+
+.title {
+    text-align: center;
+    margin-top: 50px;
+    color: var(--highlight);
+    font-family: 'Poiret One', cursive;
+    letter-spacing: 3px;
+    font-size: 2.5rem;
+}
+
+.progress-text {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin: 10px 0;
+    font-family: 'Josefin Sans', sans-serif;
+    letter-spacing: 1px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    max-width: 740px;
+    margin: 50px auto;
+
+}
+/* SQUARE */
+.square {
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: 'Century Gothic', sans-serif;
+    font-size: 20px;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px solid var(--accent);
+    cursor: pointer;
+    transition: transform 0.7s ease, background-color 0.6s ease, color 0.5s ease;
+}
+
+.square:hover {
+    background-color: var(--text-muted);
+    color: var(--bg);
+    transform: scale(1.07);
+    font-weight: bold;
+}
+
+.square.done {
+    background-color: var(--bg);
+    color: #1c293f;
+    text-decoration: line-through;
+    border: 2px solid var(--lightning);
+
+}
+/* -- POPUP REWARD*/
+.popup {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup.show {
+    display: flex;
+}
+.popup-box {
+    background: #0a0a0a;
+    border: 3px solid var(--lightning);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.popup-box h2 {
+    font-family: 'Poiret One', cursive;
+    color: var(--highlight);
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+    letter-spacing: 4px;
+}
+
+.popup-box p {
+    font-family: 'Josefin Sans', sans-serif;
+    color: var(--lightning);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.popup-box button {
+    font-family: 'Josefin Sans', sans-serif;
+    background: transparent;
+    color: var(--highlight);
+    border: 2px solid var(--highlight);
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.popup-box button:hover {
+    background: var(--highlight);
+    color: #0a0a0a;
+}
+
+@keyframes sparkle {
+    0%   { transform: translateY(0) rotate(0deg);      opacity: 1; }
+    100% { transform: translateY(-200px) rotate(720deg); opacity: 0; }
+}
+
+.spark {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: sparkle 1.2s ease-out forwards infinite;
+    pointer-events: none;
+}
+
+
+/* GOAL */
+.goal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid var(--lightning);
+    border-radius: 14px;
+    max-width: 740px;
+    margin: 40px auto 40px;
+    padding: 32px 40px;
+    text-align: center;
+    background: #111;
+    gap: 0;
+}
+
+.goal h3 {
+    font-family: 'Poiret One', cursive;
+    color: var(--highlight);
+    letter-spacing: 6px;
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+}
+
+.goal .divider {
+    width: 50px;
+    height: 2px;
+    background: var(--lightning);
+    margin: 12px auto 20px;
+}
+.goal p {
+    font-size: 1.1rem;      /* was 0.9rem */
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    font-family: 'Josefin Sans', sans-serif;
+    padding: 10px 0;
+    width: 100%;
+}
+
+.goal p:last-child {
+    border-bottom: none;
+}
+.home {
+    text-align: center;
+    margin: 20px auto 40px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+}
+
+.home a {
+    color: var(--lightning);
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+.home a:hover {
+    opacity: 1;
+}
+
+</style>
+</head>
+
+
+<body>
+
+    <div class="dot d1"></div>
+    <div class="dot d2"></div>
+    <div class="dot d3"></div>
+    <div class="dot d4"></div>
+    <div class="dot d5"></div>
+    <div class="dot d6"></div>
+
+    <div class="title">$2000 in 28 Days</div>
+    <div class="progress-text" id="progress">Collected: $0 / $2000</div>
+
+    <div class="grid-container">
+        <div class="square">$50</div>
+        <div class="square">$60</div>
+        <div class="square">$75</div>
+        <div class="square">$45</div>
+        <div class="square">$80</div>
+        <div class="square">$55</div>
+        <div class="square">$70</div>
+        <div class="square">$90</div>
+        <div class="square">$60</div>
+        <div class="square">$45</div>
+        <div class="square">$85</div>
+        <div class="square">$70</div>
+        <div class="square">$55</div>
+        <div class="square">$80</div>
+        <div class="square">$65</div>
+        <div class="square">$90</div>
+        <div class="square">$50</div>
+        <div class="square">$75</div>
+        <div class="square">$60</div>
+        <div class="square">$85</div>
+        <div class="square">$45</div>
+        <div class="square">$70</div>
+        <div class="square">$55</div>
+        <div class="square">$80</div>
+        <div class="square">$65</div>
+        <div class="square">$60</div>
+        <div class="square">$75</div>
+        <div class="square">$55</div>          
+    </div>
+<div class="goal">
+    <h3>CHAMP GOAL</h3>
+    <div class="divider"></div>
+    <p>Save up to $4000–$6000</p>
+    <p>Build a Savings — Emergency Funds</p>
+    <p>Buy a Car & Pay on SR22</p>
+</div>
+
+<div class="home"><a href="index.html" title="You can Do this! | Card Home">Click for Card ↩</a></div>
+
+    <div class="popup" id="popup">
+        <div class="popup-box">
+            <div id="sparkles"></div>
+            <h2>HALFWAY THERE! 🎉</h2>
+            <p>You've collected $1000 — treat yourself!</p>
+                <button onclick="window.location.href='rewarda.html'">Claim Reward 🎁</button>
+            </div>
+            </div>
+    <script>
+        let popupShown = false;
+
+        document.querySelectorAll('.square').forEach((sq, index) => {
+            if (localStorage.getItem('square_' + index) === 'done') {
+                sq.classList.add('done');
+            }
+
+            sq.addEventListener('click', () => {
+                sq.classList.toggle('done');
+
+                if (sq.classList.contains('done')) {
+                    localStorage.setItem('square_' + index, 'done');
+                } else {
+                    localStorage.removeItem('square_' + index);
+                }
+
+                const total = [...document.querySelectorAll('.square.done')]
+                    .reduce((sum, el) => sum + parseInt(el.textContent.replace('$', '')), 0);
+                document.getElementById('progress').textContent = `Collected: $${total} / $2000`;
+
+                if (total >= 1000 && !popupShown) {
+                    popupShown = true;
+                    document.getElementById('popup').classList.add('show');
+                    launchSparkles();
+                }
+            });
+        });
+
+        const savedTotal = [...document.querySelectorAll('.square.done')]
+            .reduce((sum, el) => sum + parseInt(el.textContent.replace('$', '')), 0);
+        document.getElementById('progress').textContent = `Collected: $${savedTotal} / $2000`;
+
+        function launchSparkles() {
+            const container = document.getElementById('sparkles');
+            container.innerHTML = '';
+            const colors = ['#f5f35e', 'rgb(203,157,219)', 'rgb(0,213,255)', '#1a9fd4'];
+            for (let i = 0; i < 20; i++) {
+                const spark = document.createElement('div');
+                spark.classList.add('spark');
+                spark.style.background = colors[Math.floor(Math.random() * colors.length)];
+                spark.style.left = Math.random() * 100 + '%';
+                spark.style.top = Math.random() * 100 + '%';
+                spark.style.animationDelay = (Math.random() * 1) + 's';
+                container.appendChild(spark);
+            }
+        }
+    </script>
+
+</body>
+</html>

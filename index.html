@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600&display=swap" rel="stylesheet">
+ 
+    <style>
+ 
+:root {
+    --bg:         #0a1a3a;
+    --surface:    #0d2550;
+    --accent:     #1a9fd4;
+    --text:       #ffffff;
+    --text-muted: #5ed4f8;
+    --highlight:  #f5f35e;
+    --dusk:       #3494c1;
+    --lightning:  rgb(203, 157, 219);
+}
+ 
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+ 
+@keyframes fall {
+    0%   { transform: translateY(0);     opacity: 0; }
+    25%  { opacity: 1; }
+    75%  { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+ 
+.dot {
+    position: fixed;
+    border-radius: 50%;
+    animation: fall linear infinite;
+    top: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+.d1 { width: 6px;  height: 6px;  left: 10%; animation-delay: 0s;   animation-duration: 4s; background-color: var(--lightning); }
+.d2 { width: 8px;  height: 8px;  left: 25%; animation-delay: 1.5s; animation-duration: 6s; background-color: var(--highlight); }
+.d3 { width: 4px;  height: 4px;  left: 50%; animation-delay: 0.7s; animation-duration: 3s; background-color: rgb(0, 213, 255); }
+.d4 { width: 8px;  height: 8px;  left: 70%; animation-delay: 2s;   animation-duration: 5s; background-color: var(--lightning); }
+.d5 { width: 12px; height: 12px; left: 90%; animation-delay: 0.3s; animation-duration: 7s; background-color: var(--accent);    }
+ 
+body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+ 
+/* ── flip wrapper ── */
+.card-wrapper {
+    perspective: 1200px;
+    width: 360px;
+    height: 490px;
+    cursor: pointer;
+    z-index: 1;
+    position: relative;
+}
+ 
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s ease;
+}
+ 
+/* click flip */
+.card-wrapper.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+ 
+/* ── shared face styles ── */
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    border: 3px solid var(--accent);
+    background-color: var(--surface);
+    box-shadow: 0 0 12px rgba(26, 159, 212, 0.7), 0 0 40px rgba(30, 48, 211, 0.3);
+    overflow: hidden;
+}
+ 
+.card-back {
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 32px;
+    text-align: center;
+    height: 400px;
+}
+ 
+/* ── front face ── */
+.card-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 9px 9px 0 0;
+    filter: blur(0.5px);
+}
+ 
+.card-content {
+    padding: 18px 20px;
+}
+ 
+h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 3px;
+    color: var(--highlight);
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 14px;
+}
+ 
+h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+ 
+dd {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 500;
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 6px;
+    list-style: none;
+    letter-spacing: 0.5px;
+}
+ 
+.fa-star-of-life   { color: var(--highlight); font-size: 11px; margin-right: 6px; }
+.fa-bolt-lightning { color: var(--lightning); font-size: 11px; margin-right: 6px; }
+.fa-heart          { color: rgb(243, 33, 197); font-size: 10px; }
+.fa-home { color: cyan;  font-size: 9px; margin-right: 6px; }
+blockquote {
+    margin-top: 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 0.88rem;
+    color: rgb(56, 239, 242);
+    text-align: center;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+}
+ 
+/* ── back face ── */
+.back-title {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 3px;
+    font-size: 1.8rem;
+    color: var(--highlight);
+}
+ 
+.back-body {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 400;
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+}
+ 
+.flip-hint {
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    color: var(--dusk);
+    opacity: 0.7;
+}
+ .btn {
+    background-color: var(--lightning);
+    border: none;
+    color: #0a1a3a;        /* dark text reads better on light purple */
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    padding: 10px 24px;    /* more breathing room */
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-block;
+}
+    </style>
+
+    <script>
+function flipToPage(event, url) {
+    event.stopPropagation();
+    event.preventDefault();
+    const card = document.querySelector('.card-wrapper');
+    card.classList.add('flipped');
+    setTimeout(() => {
+        window.location.href = url;
+    }, 650); // matches your transition duration of 0.65s
+}
+</script>
+</head>
+<body>
+    <!-- FALLING DOTS -->
+    <div class="dot d1"></div>
+    <div class="dot d2"></div>
+    <div class="dot d3"></div>
+    <div class="dot d4"></div>
+    <div class="dot d5"></div>
+ 
+    <div class="card-wrapper" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+ 
+            <!-- FRONT -->
+            <div class="card-front">
+                <img src="palm-tree-blue.jpg" class="card-img" alt="Palm tree background">
+                <div class="card-content">
+                    <h1>Summer 2026 Goals</h1>
+                    <h3> Week Goal Tracker</h3>
+                    <dl>
+                        <dd><i class="fa-solid fa-star-of-life"></i> Make $500.00/weekly</dd>
+                        <dd><i class="fa-solid fa-star-of-life"></i> Sports Tournaments</dd>
+                        <dd><i class="fa-solid fa-star-of-life"></i> Start Dating <i class="fa-solid fa-heart"></i></dd>
+                        <dd><i class="fa-solid  fa-home"></i> Upgrade Apartment</dd>
+                        <dd><i class="fa-solid fa-bolt-lightning"></i> Complete Effin' List - Dont Miss This</dd>
+                    </dl>
+                    <blockquote>"You can have Excuses or you can have Results... But you can't have Both"</blockquote>
+                </div>
+                <span class="flip-hint">↩</span>
+            </div>
+ 
+            <!-- BACK -->
+            <div class="card-back">
+                <h2 class="back-title">Notes</h2>
+                <p class="back-body">                                       
+                    Add anything here — progress updates,<br>
+                    deadlines, extra goals, reminders.<br>
+                    It's your card.
+                </p>
+
+                <a href="squares.html" target="_blank" class="btn" onclick="event.stopPropagation()">💰 Money Challenge</a>
+                <a href="workout-page.html" target="_blank" class="btn" onclick="event.stopPropagation()">Get Fit</a>
+
+
+                <span class="flip-hint">click to flip back ↩</span>
+            </div>
+ 
+        </div>
+    </div>
+ 
+</body>
+</html>
+ 

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@300;400&family=Protest+Revolution&display=swap" rel="stylesheet">
+
+    <style>
+
+:root {
+    --bg:        #0a0a0a;
+    --surface:   #111;
+    --yellow:    #f5f35e;
+   --lightning:  rgb(203, 157, 219);
+    --accent:    #1a9fd4;
+    --muted:     #5ed4f8;
+    --light:     rgb(0, 213, 255);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@keyframes fall {
+    0%   { transform: translateY(0);     opacity: 0; }
+    25%  { opacity: 1; }
+    75%  { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.dot {
+    position: fixed;
+    border-radius: 50%;
+    animation: fall linear infinite;
+    top: 0;
+    z-index: 999;
+    pointer-events: none;
+}
+
+.d1 { width: 6px;  height: 6px;  left: 10%; animation-delay: 0s;   animation-duration: 4s; background-color: var(--purple); }
+.d2 { width: 4px;  height: 4px;  left: 25%; animation-delay: 1.5s; animation-duration: 6s; background-color: var(--yellow); }
+.d3 { width: 8px;  height: 8px;  left: 50%; animation-delay: 0.7s; animation-duration: 3s; background-color: var(--light);  }
+.d4 { width: 8px;  height: 8px;  left: 70%; animation-delay: 2s;   animation-duration: 5s; background-color: var(--yellow); }
+.d5 { width: 12px; height: 12px; left: 90%; animation-delay: 0.3s; animation-duration: 7s; background-color: var(--light);  }
+.d6 { width: 6px;  height: 6px;  left: 80%; animation-delay: 1s;   animation-duration: 3s; background-color: var(--purple); }
+
+body {
+    display: flex;
+    flex-direction: row;
+    background: var(--bg);
+    min-height: 100vh;
+    width: 100%;
+}
+
+.container-background {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Protest Revolution", sans-serif;
+    font-weight: 400;
+    color: var(--yellow);
+    writing-mode: sideways-lr;
+    font-size: 4rem;
+    letter-spacing: 8px;
+    background-color: var(--surface);
+    border-right: 2px solid var(--purple);
+    min-height: 100vh;
+    width: 150px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    z-index: 1;
+}
+
+.container-background:hover {
+    color: var(--purple);
+    font-style: italic;
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 20px 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.quote {
+    text-align: center;
+    padding: 0 40px;
+    margin-bottom: 30px;
+    color: var(--muted);
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    font-style: italic;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.square {
+    background-color: var(--surface);
+    border: 1px solid var(--purple);
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 14px;
+    border-radius: 10px;
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.square h3 {
+    font-family: "Poiret One", cursive;
+    color: var(--yellow);
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.square ul {
+    padding-left: 16px;
+}
+
+.square li {
+    margin-bottom: 4px;
+    color: var(--muted);
+}
+
+.rec {
+    background-color: var(--surface);
+    border: 1px solid var(--accent);
+    color: var(--light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-family: "Poiret One", cursive;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    grid-column: span 3;
+    padding: 20px;
+    text-align: center;
+}
+
+
+.home {
+    text-align: center;
+    margin: 20px auto 40px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+}
+
+.home a {
+    color: var(--lightning);
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+.home a:hover {
+    opacity: 1;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="dot d1"></div>
+    <div class="dot d2"></div>
+    <div class="dot d3"></div>
+    <div class="dot d4"></div>
+    <div class="dot d5"></div>
+    <div class="dot d6"></div>
+
+    <div class="container-background">
+        <h1>BE BOLD</h1>
+    </div>
+
+    <div class="content">
+        <span class="quote">
+            "The only way to do great work is to love what you do." — Steve Jobs
+        </span>
+
+        <div class="grid-container">
+            <div class="square">
+                <h3>Monday</h3>
+                <ul>
+                    <li>Hip Thrusts 3x12-15</li>
+                    <li>Sumo Squats 3x15</li>
+                    <li>Donkey Kicks 3x20</li>
+                    <li>Romanian Deadlifts 3x12</li>
+                    <li>Glute Bridges 3x20</li>
+                </ul>
+            </div>
+            <div class="square">
+                <h3>Tuesday</h3>
+                <ul>
+                    <li>Planks 3x45sec</li>
+                    <li>Dead Bug 3x10</li>
+                    <li>Bicycle Crunches 3x20</li>
+                    <li>Leg Raises 3x15</li>
+                    <li>Push-ups 3x10-15</li>
+                    <li>Tricep Dips 3x12</li>
+                    <li>Bicep Curls 3x12</li>
+                </ul>
+            </div>
+            <div class="square">
+                <h3>Wednesday</h3>
+                <ul>
+                    <li>Hip Thrusts 3x12-15</li>
+                    <li>Reverse Lunges 3x12</li>
+                    <li>Fire Hydrants 3x20</li>
+                    <li>Leg Press 3x15</li>
+                    <li>Wall Sit 3x45sec</li>
+                    <li>Calf Raises 3x25</li>
+                </ul>
+            </div>
+            <div class="square">
+                <h3>Thursday</h3>
+                <ul>
+                    <li>Planks 3x45sec</li>
+                    <li>Dead Bug 3x10</li>
+                    <li>Bicycle Crunches 3x20</li>
+                    <li>Leg Raises 3x15</li>
+                    <li>Push-ups 3x10-15</li>
+                    <li>Tricep Dips 3x12</li>
+                    <li>Bicep Curls 3x12</li>
+                </ul>
+            </div>
+            <div class="square">
+                <h3>Friday</h3>
+                <ul>
+                    <li>Hip Thrusts 3x12-15</li>
+                    <li>Sumo Squats 3x15</li>
+                    <li>Donkey Kicks 3x20</li>
+                    <li>Romanian Deadlifts 3x12</li>
+                    <li>Glute Bridges 3x20</li>
+                    <li>Calf Raises 3x25</li>
+                </ul>
+            </div>
+            <div class="square">
+                <h3>Saturday</h3>
+                <ul>
+                    <li>Incline Treadmill 20-30min</li>
+                    <li>Active Recovery Walk</li>
+                    <li>Light Stretching</li>
+                </ul>
+            </div>
+            <div class="square">
+                <h3>Sunday</h3>
+                <ul>
+                    <li>Rest Day 💜</li>
+                    <li>Full Body Stretch</li>
+                    <li>Foam Roll if sore</li>
+                </ul>
+            </div>
+            <div class="rec">💪 Aim for 100g protein daily — that's what builds the tone!
+                </div>
+            </div>
+        <div class="home"><a href="index.html" title="You can Do this! | Card Home">Click for Card ↩</a>
+        </div>
+</div>
+
+</body>
+</html>
